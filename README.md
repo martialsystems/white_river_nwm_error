@@ -59,3 +59,8 @@ Do not use stock `/usr/bin/python3 -m pytest`. Live `run_live.py` exits 2 on emp
 | [CHECKLIST.md](CHECKLIST.md) | Operator list |
 | `src/nwmerr/` | NWIS, NLDI COMID, NWM zarr, skill, figures |
 | `nwmforge/` | GraphForge pin |
+
+Next reach: https://github.com/martialsystems/white_river_anderson_nora
+Write-up: https://gist.github.com/martialsystems/1104e5e47b8a04006ec694d289d43639
+
+This tree does not read `p_sfha` and is not a flood map.
