@@ -1,8 +1,8 @@
 # Operator checklist
 
-1. Fixture Stage 0 green: two figures, temporal split, no `p_sfha`.
-2. Live: four NWIS gages, NLDI COMID pins, NWM v2.1 zarr.
-3. Empty NWM or NWIS stops (`run_live.py` exit 2). 2026 overlay stays off unless operational files exist.
-4. Holdout RMSE vs persistence and vs NWM. August 2026 not in train.
-5. Residual strip caption: NWM minus USGS, not a wet mask.
-6. Push public `martialsystems/white_river_nwm_error`.
+1. Live science is `fa2e315`. Do not re-fit to chase the table.
+2. Names locked: Anderson 03348000, Centerton 03354000.
+3. 2026 overlay stays a stop until an operational archive exists.
+4. Residual strip: NWM minus USGS, not water. Do not invert Nora to feet.
+5. Do not restamp rain-stage.
+6. Next (Fall Creek / reservoirs / rating) is a new tree, or stop.

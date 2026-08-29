@@ -85,7 +85,7 @@ def write_two(log_dir: Path, *, fit: dict[str, Any]) -> list[Path]:
             log_dir / "residual_strip.png",
             fit=fit,
             title="White River gages: NWM minus USGS (holdout mean)",
-            subtitle="NWM minus USGS, not a wet mask. Upstream Anderson to downstream Centerton.",
+            subtitle="NWM minus USGS, not water. Anderson to Centerton. Bias growing downstream is routing / lateral inflow.",
         ),
     ]
     _cap(len(paths))

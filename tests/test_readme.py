@@ -15,6 +15,8 @@ def test_readme_opens_with_the_question() -> None:
     assert "03351000" in text
     assert "Anderson" in text
     assert "Centerton" in text
+    assert "fa2e315" in text
+    assert "routing" in text.lower()
     assert "p_sfha" in text
     assert "white_river_rain_stage" in text
     assert scan_text(text) == []

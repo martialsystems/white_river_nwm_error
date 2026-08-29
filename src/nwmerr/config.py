@@ -18,9 +18,8 @@ GAGES: tuple[dict[str, str | int], ...] = (
 )
 NORA_ID = "03351000"
 GAGE_IDS = tuple(str(g["id"]) for g in GAGES)
-FLOOD_STAGE_FT = 11.00
-CREST_STAGE_FT = 21.18
-CREST_DATE = "2026-08-15"
+LOCKED_LIVE_COMMIT = "fa2e315"
+# Do not invert Nora Q to feet to rhyme with 11.00 / 21.18. Residual is cfs.
 WY2024_END = date(2024, 9, 30)
 HOLDOUT_START = date(2024, 10, 1)
 # Retrospective v2.1 ends Dec 2020. Skill split on that archive.

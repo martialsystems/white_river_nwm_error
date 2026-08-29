@@ -2,9 +2,9 @@
 
 Public GitHub. MIT. Question: When does the National Water Model miss USGS discharge on the White River at Nora and three sister gages?
 
-Do not edit rain-stage (`e41fd69` / `f8a7f5e`), Nora HAND, FIM, HWM, or map-completion. Do not restamp rain-stage. Do not paint HAND. Do not read `p_sfha`. Do not start pluvial, CoCoRaHS, tile-drain, or HUC-12 travel time from this tree.
+Science lock: `fa2e315`. Real result, not a failed download. Anderson is the only gage where NWM beats persistence. Nora down: yesterday's Q wins; bias +70 to +319 to +483 cfs is routing / lateral inflow. Names: Anderson, Centerton. 2026 overlay stays a stop. Residual is NWM minus USGS, not water. Do not invert Nora to feet. Do not restamp rain-stage.
 
-Gages are the four NWIS IDs. 03348000 is Anderson. 03354000 is Centerton. NWM 2026 overlay without files is a stop. Retrospective skill can still run.
+Do not edit rain-stage (`e41fd69` / `f8a7f5e`), Nora HAND, FIM, HWM, or map-completion. Do not paint HAND. Do not read `p_sfha`. Do not start Fall Creek / reservoir / rating tree from this snapshot unless the operator asks for a new repo.
 
 `nwmforge/` is the GraphForge pin: no `p_sfha`, temporal split, NWM fetch-or-stop, claim bans.
 
