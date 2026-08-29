@@ -5,10 +5,7 @@ from __future__ import annotations
 
 from datetime import date
 
-QUESTION = (
-    "When does the National Water Model miss USGS discharge on the White River "
-    "at Nora and three sister gages?"
-)
+QUESTION = "Does the National Water Model beat yesterday's flow on the White River?"
 # Official NWIS names. 03348000 is Anderson, not Muncie. 03354000 is Centerton, not Waverly.
 GAGES: tuple[dict[str, str | int], ...] = (
     {"id": "03348000", "name": "Anderson", "comid": 18474953, "nws": ""},

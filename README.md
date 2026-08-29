@@ -1,10 +1,12 @@
 # White River NWM error
 
-When does the National Water Model miss USGS discharge on the White River at Nora and three sister gages?
+Does the National Water Model beat yesterday's flow on the White River?
 
-This is a real result, not a failed NWM download. Science lock: `fa2e315`.
+Most days at Nora, no. Yesterday RMSE is 1,243 cfs; NWM is 1,316. Only Anderson is a yes (488 vs 676). From Nora down, yesterday wins and the high bias grows (+70 to +319 to +483 cfs). That is routing and laterals on this stretch, not a global NWM failure.
 
-NWM only beats persistence at **Anderson**. From **Nora** down, yesterday's Q wins and the high bias grows (+70 to +319 to +483 cfs). That is a routing / lateral-inflow pattern on this stretch, not a global NWM failure. Ridge on the Nora residual losing to residual persistence is the same honesty as rain-stage: there is not a skillful error model on this split.
+So this is not "NWM is broken everywhere." It is "the model has the pulse at Anderson and then misses water that enters below."
+
+Science lock: `fa2e315`. This is a real result, not a failed NWM download. Ridge on the Nora residual losing to residual persistence is the same honesty as rain-stage: there is not a skillful error model on this split.
 
 Gages, upstream to downstream: **03348000 Anderson**, **03351000 Nora**, **03353000 Indianapolis**, **03354000 Centerton**. Those names are locked. Residual is NWM minus USGS, in cfs. The strip is that residual, not water. This tree does not read `p_sfha` and does not paint HAND. Do not invert Nora Q to feet to rhyme with 11.00.
 
