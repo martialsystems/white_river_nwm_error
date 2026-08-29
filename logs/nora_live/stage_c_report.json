@@ -1,0 +1,128 @@
+{
+  "stage": "C",
+  "fixture": false,
+  "question": "When does the National Water Model miss USGS discharge on the White River at Nora and three sister gages?",
+  "gage_ids": [
+    "03348000",
+    "03351000",
+    "03353000",
+    "03354000"
+  ],
+  "nora_id": "03351000",
+  "n_days": 1553,
+  "source": "nwm_retrospective_v2.1",
+  "gages": [
+    {
+      "id": "03348000",
+      "n_train": 729,
+      "n_holdout": 823,
+      "skill": {
+        "persistence": {
+          "rmse_cfs": 675.5924148002266,
+          "mae_cfs": 252.5516403402187
+        },
+        "nwm": {
+          "rmse_cfs": 488.3567689173,
+          "mae_cfs": 241.40119200853405
+        },
+        "climatology": {
+          "rmse_cfs": 959.9928916999733,
+          "mae_cfs": 567.3432902142952
+        }
+      },
+      "bias_cfs": -10.383432709995823
+    },
+    {
+      "id": "03351000",
+      "n_train": 729,
+      "n_holdout": 823,
+      "skill": {
+        "persistence": {
+          "rmse_cfs": 1242.7952086893442,
+          "mae_cfs": 548.5868772782503
+        },
+        "nwm": {
+          "rmse_cfs": 1316.1260875252788,
+          "mae_cfs": 723.8910491353361
+        },
+        "climatology": {
+          "rmse_cfs": 2327.6545941791032,
+          "mae_cfs": 1514.903424688358
+        }
+      },
+      "bias_cfs": 69.92521085875558
+    },
+    {
+      "id": "03353000",
+      "n_train": 729,
+      "n_holdout": 823,
+      "skill": {
+        "persistence": {
+          "rmse_cfs": 1450.1667107499031,
+          "mae_cfs": 649.4311057108141
+        },
+        "nwm": {
+          "rmse_cfs": 1993.7704114249022,
+          "mae_cfs": 1198.0424161441297
+        },
+        "climatology": {
+          "rmse_cfs": 2962.782821186984,
+          "mae_cfs": 1895.4995543088203
+        }
+      },
+      "bias_cfs": 319.082961369382
+    },
+    {
+      "id": "03354000",
+      "n_train": 729,
+      "n_holdout": 823,
+      "skill": {
+        "persistence": {
+          "rmse_cfs": 1794.5698760698078,
+          "mae_cfs": 809.6087484811665
+        },
+        "nwm": {
+          "rmse_cfs": 2414.3188773934435,
+          "mae_cfs": 1549.4966007544683
+        },
+        "climatology": {
+          "rmse_cfs": 4017.0247648798345,
+          "mae_cfs": 2676.0980153908467
+        }
+      },
+      "bias_cfs": 483.2024820130533
+    }
+  ],
+  "error_model": {
+    "residual_zero": {
+      "rmse_cfs": 1316.1260875252788,
+      "mae_cfs": 723.8910491353361
+    },
+    "residual_persistence": {
+      "rmse_cfs": 1038.302242432309,
+      "mae_cfs": 449.66984622640524
+    },
+    "model_b": {
+      "rmse_cfs": 1271.4066930015506,
+      "mae_cfs": 670.3890244192138,
+      "name": "Ridge"
+    }
+  },
+  "august_2026_in_train": false,
+  "random_split": false,
+  "p_sfha_feature": false,
+  "p_sfha_label": false,
+  "nwm_2026": false,
+  "figures": [
+    "hydrograph.png",
+    "residual_strip.png"
+  ],
+  "comids": {
+    "03348000": 18474953,
+    "03351000": 18476353,
+    "03353000": 18476879,
+    "03354000": 18477453
+  },
+  "retro_train_end": "2018-09-30",
+  "units": "cfs"
+}
