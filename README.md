@@ -12,7 +12,7 @@ Gages, upstream to downstream: **03348000 Anderson**, **03351000 Nora**, **03353
 
 August 2026 stays a stop until an operational NWM archive exists. Retrospective v2.1 ends December 2020.
 
-Sibling rain-stage: https://github.com/martialsystems/white_river_rain_stage (`e41fd69` science, `f8a7f5e` caption). Do not restamp it.
+Sibling rain-stage: [![white_river_rain_stage](https://img.shields.io/badge/white__river__rain__stage-2e7d32?style=for-the-badge)](https://github.com/martialsystems/white_river_rain_stage) (`e41fd69` science, `f8a7f5e` caption). Do not restamp it.
 
 ![Figure 1. Nora holdout hydrograph](logs/nora_live/hydrograph.png)
 
@@ -63,11 +63,11 @@ Do not use stock `/usr/bin/python3 -m pytest`. Live `run_live.py` exits 2 on emp
 | `nwmforge/` | GraphForge pin |
 
 Next reach: 
-- https://github.com/martialsystems/white_river_anderson_nora
+- [![white_river_anderson_nora](https://img.shields.io/badge/white__river__anderson__nora-2e7d32?style=for-the-badge)](https://github.com/martialsystems/white_river_anderson_nora)
   
 Write-up: 
-- https://gist.github.com/martialsystems/1104e5e47b8a04006ec694d289d43639
+- [![White River Q](https://img.shields.io/badge/White_River_Q-2e7d32?style=for-the-badge)](https://gist.github.com/martialsystems/1104e5e47b8a04006ec694d289d43639)
 
 This tree does not read `p_sfha` and is not a flood map.
 
-Research index: https://gist.github.com/martialsystems/66b896b0a4a0b8cba2b478aef64312f3
+[![Open the research console](https://img.shields.io/badge/Open_the_research_console-2e7d32?style=for-the-badge)](https://martialsystems.github.io/indiana_wx_pages/)
