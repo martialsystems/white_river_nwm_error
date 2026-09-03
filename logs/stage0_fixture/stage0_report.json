@@ -1,7 +1,7 @@
 {
   "stage": "0",
   "fixture": true,
-  "question": "When does the National Water Model miss USGS discharge on the White River at Nora and three sister gages?",
+  "question": "Does the National Water Model beat yesterday's flow on the White River?",
   "gage_ids": [
     "03348000",
     "03351000",
