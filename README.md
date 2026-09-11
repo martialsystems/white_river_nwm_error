@@ -18,9 +18,9 @@ August 2026 stays a stop until an operational NWM archive exists. Retrospective 
 
 Figure 1. Live holdout at Nora: USGS Q, NWM, persistence. Persistence RMSE 1,243 cfs; NWM 1,316 cfs.
 
-![Figure 2. Residual strip](logs/nora_live/residual_strip.png)
+![Figure 2. Yesterday vs NWM RMSE](logs/nora_live/residual_strip.png)
 
-Figure 2. NWM minus USGS, not water. Anderson to Centerton. Bias growing downstream is routing / lateral inflow, not a wet mask.
+Figure 2. Who wins vs yesterday. Anderson beats yesterday (488 vs 676). Nora 1,316 vs 1,243; Indianapolis and Centerton lose. Bias stays in the table.
 
 ## Live skill (holdout WY2019 to 2020)
 

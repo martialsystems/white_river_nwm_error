@@ -28,7 +28,7 @@ Live holdout: Anderson NWM 488 vs persistence 676. Nora 1,316 vs 1,243. Indianap
 ## Figures
 
 1. Nora holdout hydrograph: USGS Q, NWM, persistence. Not feet.
-2. Four-gage residual strip: mean holdout (NWM minus USGS). Caption: NWM minus USGS, not water.
+2. Four-gage RMSE bars: yesterday vs NWM. Caption: who wins vs yesterday. Bias stays in the table.
 
 ## Claims
 

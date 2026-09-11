@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Martial Systems LLC
-"""Two figures: Nora hydrograph, then four-gage residual strip."""
+"""Two figures: Nora hydrograph, then four-gage yesterday vs NWM RMSE."""
 
 from __future__ import annotations
 
@@ -17,6 +17,24 @@ from nwmerr.errors import FigureCapError
 def _cap(n: int) -> None:
     if n > MAX_FIGURES:
         raise FigureCapError(f"this tree stops at {MAX_FIGURES} figures")
+
+
+def _fmt_cfs(v: float) -> str:
+    return f"{int(round(float(v))):,}"
+
+
+def _gage_rmse(fit: dict[str, Any], contestant: str) -> tuple[list[str], list[float], list[float]]:
+    id_to_name = {str(g["id"]): str(g["name"]) for g in GAGES}
+    names: list[str] = []
+    pers: list[float] = []
+    other: list[float] = []
+    for row in fit["gages"]:
+        gid = str(row["id"])
+        names.append(id_to_name.get(gid, gid))
+        skill = row["skill"]
+        pers.append(float(skill["persistence"]["rmse_cfs"]))
+        other.append(float(skill[contestant]["rmse_cfs"]))
+    return names, pers, other
 
 
 def write_hydrograph(dest: Path, *, fit: dict[str, Any], title: str, subtitle: str) -> Path:
@@ -55,16 +73,21 @@ def write_residual_strip(dest: Path, *, fit: dict[str, Any], title: str, subtitl
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    names = [str(g["name"]) for g in GAGES]
-    bias = np.asarray(fit["mean_bias_cfs"], dtype=float)
-    fig, ax = plt.subplots(figsize=(6.4, 3.8))
-    colors = ["#b36b00" if b > 0 else "#1b6ca8" for b in bias]
-    ax.bar(range(len(names)), bias, color=colors)
-    ax.axhline(0.0, color="#333333", lw=0.8)
-    ax.set_xticks(range(len(names)))
+    names, pers, nwm = _gage_rmse(fit, "nwm")
+    x = np.arange(len(names))
+    w = 0.38
+    fig, ax = plt.subplots(figsize=(7.0, 4.0))
+    c0 = ax.bar(x - w / 2, pers, w, color="#7a7a7a", label="yesterday")
+    c1 = ax.bar(x + w / 2, nwm, w, color="#1b6ca8", label="NWM")
+    ax.bar_label(c0, labels=[_fmt_cfs(v) for v in pers], fontsize=7, padding=2)
+    ax.bar_label(c1, labels=[_fmt_cfs(v) for v in nwm], fontsize=7, padding=2)
+    ax.set_xticks(x)
     ax.set_xticklabels(names, fontsize=9)
-    ax.set_ylabel("holdout mean (NWM − USGS) cfs")
+    ax.set_ylabel("RMSE (cfs)")
+    hi = max(max(pers), max(nwm)) if names else 1.0
+    ax.set_ylim(0, hi * 1.20)
     ax.set_title(title, fontsize=10)
+    ax.legend(fontsize=7, frameon=False)
     fig.text(0.5, 0.03, subtitle, ha="center", fontsize=8)
     fig.subplots_adjust(bottom=0.16, top=0.88, left=0.16, right=0.98)
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -74,19 +97,24 @@ def write_residual_strip(dest: Path, *, fit: dict[str, Any], title: str, subtitl
 
 
 def write_two(log_dir: Path, *, fit: dict[str, Any]) -> list[Path]:
-    paths = [
-        write_hydrograph(
-            log_dir / "hydrograph.png",
-            fit=fit,
-            title=f"{NORA_ID} holdout: USGS Q, NWM, persistence",
-            subtitle="Nora discharge. Persistence and NWM are the bars. Not a wet mask.",
-        ),
+    log_dir.mkdir(parents=True, exist_ok=True)
+    paths: list[Path] = []
+    if fit.get("holdout"):
+        paths.append(
+            write_hydrograph(
+                log_dir / "hydrograph.png",
+                fit=fit,
+                title=f"{NORA_ID} holdout: USGS Q, NWM, persistence",
+                subtitle="Nora discharge. Persistence and NWM are the bars. Not a wet mask.",
+            )
+        )
+    paths.append(
         write_residual_strip(
             log_dir / "residual_strip.png",
             fit=fit,
-            title="White River gages: NWM minus USGS (holdout mean)",
-            subtitle="NWM minus USGS, not water. Anderson to Centerton. Bias growing downstream is routing / lateral inflow.",
-        ),
-    ]
+            title="Yesterday vs NWM RMSE",
+            subtitle="Anderson beats yesterday. Nora, Indianapolis, and Centerton do not. Bias stays in the table.",
+        )
+    )
     _cap(len(paths))
     return paths
